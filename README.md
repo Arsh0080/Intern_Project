@@ -68,3 +68,59 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+
+Resume Link - https://drive.google.com/file/d/1xYsWq2l5SGOE1Fqc02nqq8QxRRRrr6Eb/view?usp=drivesdk
+
+Architecture - 
+1. Frontend (React)
+
+Purpose: UI for user interaction (view profile, add projects, etc.).
+
+Flow:
+
+User opens app → React loads App.js.
+
+Components call services (Axios/fetch).
+
+Services talk to backend (http://localhost:4000/api/...).
+
+Response is rendered in React UI.
+
+2. Backend (Express + Node.js)
+
+Purpose: API server that connects frontend with database.
+
+Flow:
+
+Express routes (/profile, /projects, etc.) receive requests.
+
+Controllers handle logic → talk to MongoDB via Mongoose.
+
+Return JSON response to frontend.
+
+3. Database (MongoDB)
+
+Purpose: Store persistent data.
+
+Example Collections:
+
+profiles → stores name, email, phone, skills, etc.
+
+projects → project name, description, technologies.
+
+experience, certifications.
+
+4. Communication
+
+Frontend ↔ Backend → via REST APIs (GET /profile, POST /projects, etc.).
+
+Backend ↔ Database → via Mongoose ORM.
+
+5. Deployment Plan
+
+Frontend: Deploy on Vercel / Netlify.
+
+Backend: Deploy on Render / Railway / Heroku.
+
+Database: MongoDB Atlas (cloud).
